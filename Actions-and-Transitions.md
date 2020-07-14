@@ -43,4 +43,4 @@ Note that a list of actions can still be added to the end of this minimal transi
 
 # Next steps
 
-`saveAll` and `nextState` are special fields. Take a look at this [overview](https://github.com/uds-lsv/human/wiki/Fields) of all fields that can be used to define a state.
+`saveAll` and `nextState` are special fields. Take a look at this [overview](https://github.com/uds-lsv/human/wiki/Fields) of all fields that can be used to define a state. Also, take a look at this [example](https://github.com/uds-lsv/human/wiki/Example) of a fully defined AP for inspiration.
