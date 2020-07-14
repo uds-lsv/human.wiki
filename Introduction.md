@@ -2,7 +2,7 @@ In order to let HUMAN know which tasks to show to annotators in which order, you
 
 # Getting started
 
-Create an empty text file, that we will now call `protocol.json`. As it is a JSON object, all its future content will be embedded in two curly braces `{}`. Inside these braces, you can define states and questions that will be shown to the annotators.
+Create an empty text file, that we will now call `protocol.json`. As it is a JSON object, all its future content will be embedded in one set of curly braces `{}`. Inside these braces, you can define states and questions that will be shown to the annotators.
 
 The first state that **all** APs must include, is the `start` state. It is necessary for the internal state-machine to know where to begin. It also loads new data from the data base. Let's define it:
 
