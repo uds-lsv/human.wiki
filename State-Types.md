@@ -17,7 +17,7 @@ Beware that `loading` only takes the `onDone` transition path. As always, the _t
 
 # Loading (PDF)
 
-Loads a PDF instance from the database. It is constructed analogously to the `loading` state.
+Loads a PDF or image instance from the database. It is constructed analogously to the `loading` state.
 
 "start": {
     "type": "loadingFile",
@@ -40,7 +40,7 @@ States of the type `read` only require the `NEXT` path to be defined in its tran
 
 # Select
 
-A select-state is a annotation-state which shows a question and a number of options to chose from. Only one option may be selected (vs. checkmark-states, which allow several options to be selected at once). It requires the definition of a `question` and the various `options` to show.
+A select-state is an annotation-state which shows a question and a number of options to chose from. Only one option may be selected (vs. checkmark-states, which allow several options to be selected at once). It requires the definition of a `question` and the various `options` to show.
 
 
 ```
@@ -73,7 +73,7 @@ Now, any path the annotator chooses will lead to target-state `s3`.
 
 # Checkmark
 
-A checkmark-state is similar to a select-state. However, it allows the annotator to choose several options at once. Analogously, it requires the `question` and `options` fields.
+A checkmark state is similar to a select-state. However, it allows the annotator to choose several options at once. Analogously, it requires the `question` and `options` fields.
 
 ```
 "s2": {
@@ -83,7 +83,7 @@ A checkmark-state is similar to a select-state. However, it allows the annotator
     "transitions": [["NEXT", "s3"]] 
 }
 ```
-As opposed to select states which can have a large number of different paths and target-states defined in their transitions, checkmark-states only define one transition, `NEXT`. Here, when the annotator clicks the `NEXT` button, they are directed to state `s3`.
+As opposed to select states which can have a large number of different paths and target-states defined in their transitions, checkmark states only define one transition, `NEXT`. Here, when the annotator clicks the `NEXT` button, they are directed to state `s3`.
 
 # Label
 
@@ -131,7 +131,7 @@ Note that it requires the `onDone` transition.
 
 # Bounding Boxes
 
-When annotating images, we might want to mark certain parts of the image using bounding boxes. This can be done with the `bbox` type. Apart from an instruction written in the `question` field, it also requires the `api_call` field. The basic API call currently defined here is `paragraph_segmentation`, which just returns an initial bounding box to adjust. However, it is possible to create custom API calls which allow to pre-select certain features of an image. More on this under XXX.
+When annotating images, we might want to mark certain parts of the image using bounding boxes. This can be done with the `bbox` type. Apart from an instruction written in the `question` field, it also requires the `api_call` field. The basic API call currently defined here is `paragraph_segmentation`, which just returns an initial bounding box to adjust. However, it is possible to create custom API calls which allow to pre-select certain features of an image. More on this [here](https://github.com/uds-lsv/human/wiki/API).
 
 
 ```
@@ -144,7 +144,7 @@ When annotating images, we might want to mark certain parts of the image using b
 ``` 
 # Bounding Boxes with Labels
 
-The `bboxLabel` type allows to set bounding boxes on an image and then add a textual label to them. The construction of this state is analogous to the `bbox` type. However, the current default API call here is `classify_words`.
+The `bboxLabel` type takes previously set bounding boxes (from a bbox state) and asks the annotator to add textual labels to them. The construction of this state is analogous to the `bbox` type. However, the current default API call here is `classify_words`.
 
 ```
 "s1": {
@@ -154,3 +154,7 @@ The `bboxLabel` type allows to set bounding boxes on an image and then add a tex
     "transitions": [["NEXT", "end"]]
 }
 ``` 
+
+# Next steps
+
+These are the different state types. Each state can also perform certain actions, like saving to the database. Continue [here](https://github.com/uds-lsv/human/wiki/Actions-and-Transitions) to learn about actions and more detailed information on transitions.
