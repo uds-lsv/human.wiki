@@ -44,4 +44,4 @@ An example of a full AP ready for parsing.
 
 ```
 
-We can save this content in a file called `ap.js` and then proceed to parse this into the state-machine using the AP-Parser as described in the next section.
+We can save this content in a file called `protocol.json` and then proceed to setup the server by running `setup.sh` as described in [`README.md`](https://github.com/uds-lsv/human/blob/master/README.md).
