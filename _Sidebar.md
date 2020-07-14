@@ -10,6 +10,8 @@
 
 [Example](https://github.com/uds-lsv/human/wiki/Example)
 
-# Other
+# Misc
 
 [API](https://github.com/uds-lsv/human/wiki/API)
+
+[Database](https://github.com/uds-lsv/human/wiki/Database)
