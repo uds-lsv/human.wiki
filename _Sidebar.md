@@ -8,6 +8,8 @@
 
 [Fields](https://github.com/uds-lsv/human/wiki/Fields)
 
-[API](https://github.com/uds-lsv/human/wiki/API)
-
 [Example](https://github.com/uds-lsv/human/wiki/Example)
+
+# Other
+
+[API](https://github.com/uds-lsv/human/wiki/API)
