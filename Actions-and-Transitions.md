@@ -40,3 +40,7 @@ Also, if the field `nextState` is provided, the target by default carries the va
 ```
 
 Note that a list of actions can still be added to the end of this minimal transition.
+
+# Next steps
+
+`saveAll` and `nextState` are special fields. Take a look at this [overview](https://github.com/uds-lsv/human/wiki/Fields) of all fields that can be used to define a state.
