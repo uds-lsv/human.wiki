@@ -142,9 +142,9 @@ When annotating images, we might want to mark certain parts of the image using b
     "transitions": [["NEXT", "end"]]
 }
 ``` 
-# Bounding Boxes with Labels
+# Labels for Bounding Boxes
 
-The `bboxLabel` type takes previously set bounding boxes (from a bbox state) and asks the annotator to add textual labels to them. The construction of this state is analogous to the `bbox` type. However, the current default API call here is `classify_words`.
+The `bboxLabel` type takes previously set bounding boxes (from a bbox or loading state) and asks the annotator to add one textual label to each of them. The construction of this state is analogous to the `bbox` type. However, the current default API call here is `classify_words`.
 
 ```
 "s1": {
@@ -154,6 +154,21 @@ The `bboxLabel` type takes previously set bounding boxes (from a bbox state) and
     "transitions": [["NEXT", "end"]]
 }
 ``` 
+
+# Multiple labels for one Bounding Box
+
+The `bboxMultilabel` type takes one previously set bounding box (from a bbox or loading state) and asks the annotator to add multiple textual labels to them. The construction of this state is analogous to the `bbox` type. However, the current default API call here is `classify_words`.
+
+```
+"s1": {
+    "type": "bboxMultilabel",
+    "api_call": "classify_words"
+    "question": "Please adjust the bounding boxes and label them."
+    "transitions": [["NEXT", "end"]]
+}
+``` 
+
+
 
 # Next steps
 
