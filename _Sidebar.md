@@ -8,7 +8,7 @@
 
 [Fields](https://github.com/uds-lsv/human/wiki/Fields)
 
-[Example](https://github.com/uds-lsv/human/wiki/Examples)
+[Examples](https://github.com/uds-lsv/human/wiki/Examples)
 
 # Other
 
