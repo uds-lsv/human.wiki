@@ -1,6 +1,8 @@
-The Data Console in the GUI handles data upload and exporting annotations. Sometimes, we want to manipulate the database directly. This can be done with SQL commands on the database, we also have some pre-defined functions that can take care of some basic actions.
+# From GUI
+The Data Console in the GUI handles data upload and exporting annotations. We can also view the data and annotations and download them directly from the Data Console. 
 
-The sqlite database can be found at ```./instance/database.sqlite```.
+# From terminal
+If you want to manipulate the database directly with SQL commands, it can be found at ```./instance/database.sqlite``` . We also have some pre-defined command line functions that can take care of some basic actions:
 
 ### Reset and rebuild db from schema:
 ```
@@ -16,4 +18,4 @@ flask add-admin
 ```
 flask save-db
 ```
-the output can be found in ```./output/```
+the output can then be found in ```./output/```
