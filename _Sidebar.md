@@ -2,6 +2,8 @@
 # AP
 [Introduction](https://github.com/uds-lsv/human/wiki/introduction)
 
+[Installation and Setup](https://github.com/uds-lsv/human/wiki/Setup)
+
 [State Types](https://github.com/uds-lsv/human/wiki/State-Types)
 
 [Actions and Transitions](https://github.com/uds-lsv/human/wiki/Actions-and-Transitions)
