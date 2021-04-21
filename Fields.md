@@ -1,7 +1,7 @@
 A list of all possible fields.
 | Field       | Values                                           | Info                                                                                                   |
 |-------------|--------------------------------------------------|--------------------------------------------------------------------------------------------------------|
-| type        | loading, read, select, checkmark, label, boolean, ... | Defines the state type.                                                                                |
+| type        | loading, read, select, checkmark, label, boolean, ... ([[State-Types]]) | Defines the state type.                                                                                |
 | transitions | [ [path, target, [actions] ]                       | Defines the transitions that are possible from the current state.                                      |
 | question    |                                                  | Define the question to ask to the annotator.                                                           |
 | options     | [option1, option2,...]                           | A list of options (for select type states).                                                            |
