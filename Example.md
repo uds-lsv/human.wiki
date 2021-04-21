@@ -1,3 +1,21 @@
+# Picture Annotation:
+
+1. Copy and rename /example/protocol_example_picture.json to /protocol.json
+2. Run setup.sh
+3. Log in with your administrator account and upload the folder /example/picture
+4. Upload the file /example/data_example_picture.csv
+5. Go back to home and start annotating.
+
+# Text Annotation:
+
+1. Copy and rename /example/protocol_example_text.json to /protocol.json
+2. Run setup.sh
+3. Log in with your administrator account and upload the file /example/data_example_text.csv
+4. Go back to home and start annotating.
+
+
+# Example Code
+
 An example of a full AP ready for parsing.
 
 ```
@@ -43,5 +61,3 @@ An example of a full AP ready for parsing.
 }
 
 ```
-
-We can save this content in a file called `protocol.json` and then proceed to setup the server by running `setup.sh` as described in [`README.md`](https://github.com/uds-lsv/human/blob/master/README.md).
