@@ -16,7 +16,7 @@
 
 # Example Code
 
-An example of a full AP ready for parsing.
+An example of a full AP ready for deployment:
 
 ```yaml
 %YAML 1.2
