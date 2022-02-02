@@ -1,10 +1,17 @@
-## Prerequisites
-The only requirements are a working version of node and python 3.7. Using anaconda or miniconda for a python environment is highly recommended.
-To make it easier to install, update and remove node, especially if you plan to maybe use it in other projects we suggest using the node version manager https://github.com/nvm-sh/nvm.
+## Installation and Setup
 
-## Setup
+The only requirement is a working version of python 3.9.x. Using anaconda or [https://docs.conda.io/en/latest/miniconda.html](miniconda) for a python environment is highly recommended.
+
+The setup consists of 5 parts:
+1. [Python environment](#python-environment)
+2. [Database setup](#database-setup)
+3. [Annotation protocol](#annotation-protocol)
+4. [Deploy server](#deploy-server)
+5. [Add data](#add-data)
+
 
 ### Python environment
+
 First install the python environment.
 
 With Conda:
@@ -13,46 +20,65 @@ With Conda:
 conda env create
 ```
 
-then activate the environment with 
- ```sh
- conda activate human
- ```
+then activate the environment with
+
+```sh
+conda activate human
+```
 
 OR install from requirements.txt with pip or whatever you fancy.
 
-### Annotation protocol
-Write your custom annotation protocol into protocol.json. Refer to the [wiki](https://github.com/uds-lsv/human/wiki) for documentation on how to do this and see our example protocols (under `/examples`) for inspiration.
-
-Then customize the variables inside of settings.ts e.g.:
-
-```json
-"url": "127.0.0.1:5000",
-...
+```sh
+pip install -r requirements.txt
 ```
 
-Finally run ```setup.sh``` to finish the setup. This script will run the following tasks for you: 
-1. Installing dependencies for gulp 
-2. Parsing the annotation protocol. Be sure to read all warnings and resolve all errors before continuing!
-3. Ask you to set up an admin account (necessary for data upload).
-4. Set up the database for you
+### Database setup
 
-Whenever you change something in the settings or the protocol be sure to run this script again. You can skip steps, like rebuilding the database if necessary.
+First initialize the database with
 
-To run the server locally for testing purposes run 
+```sh
+flask init-db
+```
+
+Then add an admin account with
+
+```sh
+flask add-admin
+```
+
+### Annotation protocol
+
+Write your custom annotation protocol into protocol.yml. Refer to the [wiki](https://github.com/uds-lsv/human/wiki) for documentation on how to do this and see our example protocols (under `/examples`) for inspiration.
+
+Whenever you change any state names in protocol.yml, afterwards be sure to run
+
+```sh
+flask run reset-annotations
+```
+
+This will reset the annotations table in the database and is necessary to properly save annotations after a change in the protocol.
+
+
+### Deploy server
+
+To run a server you have 2 possibilities:
+
+#### 1. Run locally on your machine
+Locally you can start a server  with
 ```sh
 flask start
 ```
+and visit http://127.0.0.1:5000 in your favorite browser and login with your admin account.
+However it is very ill advised to use this with an open port in a production environment.
 
-When debugging and changing things client side it is very convenient to let gulp watch file changes and transpile your code automatically: ```npm start watch```
+#### 2. Deploy in a production environment
+When running HUMAN in a production environment on a server we recommend using gunicorn (included in the environment). First, you should set a secure SECRET_KEY in config.py. The script `start_server.sh` should take care of starting the server.
+
+For docker refer to the [https://github.com/uds-lsv/human/wiki/Docker/](wiki).
 
 ### Adding data
+
 To add a file with data, start the server, log in with your admin account, and go to "Data Console". There you can upload the file.
 Be sure that it is a tab separated file with the three columns "content", "context" and "meta".
 
-When you want to display files you can use "Upload Folder" in "Data Console" and then upload a file with ```<folder-name>/<file-name>``` in the content fields for every file in the folder.
-
-# Setup on a server
-When running HUMAN on a server we recommend using gunicorn (also included in the environment). The script ```start_server.sh``` should take care of starting the server, however you have to insert the ip and port yourself and make sure to add the web address into the url field in settings.ts and run setup.sh again.
-
-Another possibility is using the provided Dockerfile to build an image and the run it in a container.
-
+When you want to display files you can use "Upload Folder" in "Data Console" and then upload a file with `<folder-name>/<file-name>` in the content fields for every file in the folder.
