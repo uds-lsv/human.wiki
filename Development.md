@@ -1,4 +1,3 @@
-Development
 
 When developing a protocol.yml it's practical to have this environment file or setting these variables manually in your terminal:
 
