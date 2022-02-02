@@ -20,6 +20,7 @@ When running `flask init-db` or `flask reset-annotations`, for all state names e
 * task-type\
 The name of the task type. Refer to [Task-Types](./Task-Types) for a list and documentation of all possible task types.
 * transitions
+When a state has options, we need to define the target-state for each one. For example, if the annotator chooses the `trigger1` option HUMAN will transition into the state target1-state-name. If the annotator, however, chooses the `trigger2` option, the target-state is `target2-state-name`.
     * trigger\
     The name of the transition: E.g. "YES" or "NO" for boolean task type. "*" is the wildcard transition name and will always transition to its target.
     * target-state-name\
