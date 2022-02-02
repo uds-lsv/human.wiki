@@ -1,4 +1,3 @@
-## Installation and Setup
 
 The only requirement is a working version of python 3.9.x. Using anaconda or [https://docs.conda.io/en/latest/miniconda.html](miniconda) for a python environment is highly recommended.
 
