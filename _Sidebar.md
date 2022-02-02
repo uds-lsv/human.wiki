@@ -1,10 +1,12 @@
 [Home](https://github.com/uds-lsv/human/wiki)
 
-[About](https://github.com/uds-lsv/human/wiki/introduction)
-
-# [Annotation Protocol](https://github.com/uds-lsv/human/wiki/Annotation-Protocol)
-
 [Installation and Setup](https://github.com/uds-lsv/human/wiki/Setup)
+
+[Examples](https://github.com/uds-lsv/human/wiki/Examples)
+
+# Annotation-Protocol
+
+[Introduction](https://github.com/uds-lsv/human/wiki/Annotation-Protocol)
 
 [Task Types](https://github.com/uds-lsv/human/wiki/Task-Types)
 
@@ -12,9 +14,6 @@
 
 [Fields](https://github.com/uds-lsv/human/wiki/Fields)
 
-[Examples](https://github.com/uds-lsv/human/wiki/Examples)
-
-[Docker](https://github.com/uds-lsv/human/wiki/Docker)
 
 # [Administrator](https://github.com/uds-lsv/human/wiki/Administrator)
 
@@ -24,9 +23,10 @@
 
 [Data Console](https://github.com/uds-lsv/human/wiki/data-console)
 
+[Database](https://github.com/uds-lsv/human/wiki/Database)
 
 # Other
 
 [API](https://github.com/uds-lsv/human/wiki/API)
 
-[Database](https://github.com/uds-lsv/human/wiki/Database)
+[Docker](https://github.com/uds-lsv/human/wiki/Docker)
