@@ -15,7 +15,9 @@
 [Fields](https://github.com/uds-lsv/human/wiki/Fields)
 
 
-# [Administrator](https://github.com/uds-lsv/human/wiki/Administrator)
+# Administrator
+
+[Introduction](https://github.com/uds-lsv/human/wiki/Administrator)
 
 [Admin Console](https://github.com/uds-lsv/human/wiki/admin-console)
 
