@@ -4,28 +4,52 @@ The `type` defines the kind of state we are dealing with, while the `transitions
 
 We define the following state types.
 
-# Loading (text)
+# Loading
+Loading states load a specific kind of data from the database and and display it in the client.
 
-Loads text data from the database. We recommend to use this type of state only as the `start` state. It only takes its type and transition definition.
+## loadText
+
+Loads text data from the database.  It only takes its type and transitions definition.
+We strongly recommend to use this type of state only as the `start` state.
+
+
+```yml
+start:
+    type: loadText
+    transitions:
+        - "*":
+              target: <target-state>
 ```
-"start": {
-    "type": "loading",
-    "transitions": [["onDone", "s0"]] 
-}
+
+## loadImage
+Loads a image instance from the database. It only takes its type and transitions definition.
+We strongly recommend to use this type of state only as the `start` state.
+
+```yml
+start:
+    type: loadImage
+    transitions:
+        - "*":
+              target: <target-state>
 ```
-Beware that `loading` only takes the `onDone` transition path. As always, the _target_ state (e.g. `s0`) can be any of the other states defined in your AP.
 
-# Loading (PDF)
+## loadPdf
 
-Loads a PDF or image instance from the database. It is constructed analogously to the `loading` state.
+Loads a PDF instance from the database. It only takes its type and transitions definition.
+We strongly recommend to use this type of state only as the `start` state.
 
-"start": {
-    "type": "loadingFile",
-    "transitions": [["onDone", "s0"]] 
-}
+```yml
+start:
+    type: loadPdf
+    transitions:
+        - "*":
+              target: <target-state>
+```
 
 
 # Read
+
+**deprecated**
 
 We recommend to use this state type after a loading state. It displays the loaded text data and prompts the annotator to read the text carefully. It requires the `question` field, in which you can fill the prompt shown to the annotator.
 
@@ -43,47 +67,40 @@ States of the type `read` only require the `NEXT` path to be defined in its tran
 A select-state is an annotation-state which shows a question and a number of options to chose from. Only one option may be selected (vs. checkmark-states, which allow several options to be selected at once). It requires the definition of a `question` and the various `options` to show.
 
 
-```
-"s1": {
-    "type": "select",
-    "question": "Is this text factual or opinion-oriented?"
-    "options": ["factual", "opinion"]
-    "transitions": [["factual", "s2"],
-                    ["opinion", "s3"]] 
-}
-```
+Required fields: question, options
 
-For each option that is provided to the annotator, we need to define the target-state. In this example, if the annotator chooses the `factual` option, HUMAN will guide them to the target-state `2`. If the annotator, however, chooses the `opinion` option, the target-state is `s3`.
-
-If all target-states should be the same for all options, it can become tedious to write this down for all the options you want to provide. In that case, you can provide the addition `nextState` field:
-
-
-```
-"s1": {
-    "type": "select",
-    "question": "Is this text factual or opinion-oriented?"
-    "options": ["factual", "opinion"]
-    "nextState": "s3"
-    "transitions": [["factual"],
-                    ["opinion"]] 
-}
+Example:
+```yml
+orientation:
+    type: select
+    question: Is this text factual or opinion-oriented?
+    options: ["factual", "opinion"]
+    transitions:
+        - "factual":
+              target: targets
+        - "opinion":
+              target: end
 ```
 
-Now, any path the annotator chooses will lead to target-state `s3`.
 
 # Checkmark
 
-A checkmark state is similar to a select-state. However, it allows the annotator to choose several options at once. Analogously, it requires the `question` and `options` fields.
+A checkmark state is similar to a select-state. However, it allows the annotator to choose several options at once. Analogously, it requires the `question` and `options` fields. As opposed to select states which can have a large number of different paths and target-states defined in their transitions, checkmark states only define one transition, `NEXT` or `*`.
 
+
+```yml
+referee:
+    type: checkmark
+    question: Who are the targets being negatively evaluated?
+    options: ["politician", "migrant", "other"]
+    transitions:
+        - "*":
+              target: labels
 ```
-"s2": {
-    "type": "checkmark",
-    "question": "Who are the targets being negatively evaluated?"
-    "options": ["politician", "migrant", "other"]
-    "transitions": [["NEXT", "s3"]] 
-}
-```
-As opposed to select states which can have a large number of different paths and target-states defined in their transitions, checkmark states only define one transition, `NEXT`. Here, when the annotator clicks the `NEXT` button, they are directed to state `s3`.
+
+
+
+# Deprecated from here!!!
 
 # Label
 
