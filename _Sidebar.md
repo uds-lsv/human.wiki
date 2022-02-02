@@ -4,7 +4,9 @@
 
 [Installation and Setup](https://github.com/uds-lsv/human/wiki/Setup)
 
-[State Types](https://github.com/uds-lsv/human/wiki/State-Types)
+[Annotation Protocol](https://github.com/uds-lsv/human/wiki/Annotation-Protocol)
+
+[Task Types](https://github.com/uds-lsv/human/wiki/Task-Types)
 
 [Actions and Transitions](https://github.com/uds-lsv/human/wiki/Actions-and-Transitions)
 
