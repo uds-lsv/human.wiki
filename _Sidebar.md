@@ -1,10 +1,10 @@
 [Home](https://github.com/uds-lsv/human/wiki)
-# AP
-[Introduction](https://github.com/uds-lsv/human/wiki/introduction)
+
+[About](https://github.com/uds-lsv/human/wiki/introduction)
+
+# [Annotation Protocol](https://github.com/uds-lsv/human/wiki/Annotation-Protocol)
 
 [Installation and Setup](https://github.com/uds-lsv/human/wiki/Setup)
-
-[Annotation Protocol](https://github.com/uds-lsv/human/wiki/Annotation-Protocol)
 
 [Task Types](https://github.com/uds-lsv/human/wiki/Task-Types)
 
