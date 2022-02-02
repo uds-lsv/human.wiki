@@ -16,6 +16,15 @@
 
 [Docker](https://github.com/uds-lsv/human/wiki/Docker)
 
+# [Administrator](https://github.com/uds-lsv/human/wiki/Administrator)
+
+[Admin Console](https://github.com/uds-lsv/human/wiki/admin-console)
+
+[Upload Console](https://github.com/uds-lsv/human/wiki/upload-console)
+
+[Data Console](https://github.com/uds-lsv/human/wiki/data-console)
+
+
 # Other
 
 [API](https://github.com/uds-lsv/human/wiki/API)
