@@ -19,3 +19,13 @@ flask add-admin
 flask save-db
 ```
 the output can then be found in ```./output/```
+
+### Remove all annotations for a given data id
+```
+flask remove-annotation-data -dataid <data id>
+```
+
+### Remove a single annotation given the annotation id
+```
+remove-annotation -id <annotation id>
+```
